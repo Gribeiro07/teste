@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5" />
+  <meta name="theme-color" content="#0a0a0a" />
+  <meta name="description" content="Batalhão GER / 2ª RPM / PMMG — Polícia Militar de Minas Gerais. Contagem/MG. O Destemido — 24h em operação." />
+  <meta name="author" content="Polícia Militar de Minas Gerais" />
+  <meta property="og:title" content="Batalhão GER / 2ª RPM / PMMG — O Destemido" />
+  <meta property="og:description" content="Polícia Militar de Minas Gerais — Batalhão GER, 2ª RPM. 24 horas em serviço à comunidade." />
+  <meta property="og:image" content="./assets/img/ger.png" />
+  <meta property="og:type" content="website" />
+
+  <title>Batalhão GER / 2ª RPM / PMMG — O Destemido</title>
+
+  <link rel="icon" type="image/png" href="./favicon.png" />
+  <link rel="apple-touch-icon" href="./assets/img/ger.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Oswald:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@300;400;500;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="./assets/css/style.css" />
+</head>
+<body>
+
+  <!-- ============== NOISE OVERLAY ============== -->
+  <div class="noise" aria-hidden="true"></div>
+
+  <!-- ============== CURSOR FOLLOWER ============== -->
+  <div class="cursor" aria-hidden="true">
+    <div class="cursor__dot"></div>
+    <div class="cursor__ring"></div>
+  </div>
+
+  <!-- ============== SCAN LINE OVERLAY ============== -->
+  <div class="scanline" aria-hidden="true"></div>
+
+  <!-- ============== TOP STATUS BAR ============== -->
+  <div class="topbar">
+    <div class="topbar__inner">
+      <div class="topbar__left">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span class="topbar__label">CANAL OPERACIONAL</span>
+        <span class="topbar__sep" aria-hidden="true">/</span>
+        <span class="topbar__text">SISTEMA EM SERVIÇO 24H</span>
+      </div>
+      <div class="topbar__right">
+        <span class="topbar__text" id="liveClock">--:--:-- BRT</span>
+        <span class="topbar__sep" aria-hidden="true">/</span>
+        <span class="topbar__text">CONTAGEM • MG</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============== NAVBAR ============== -->
+  <header class="navbar" id="navbar">
+    <div class="navbar__inner">
+      <a href="#top" class="brand" aria-label="Batalhão GER / 2ª RPM / PMMG">
+        <img src="./assets/img/ger.png" alt="Brasão GER PMMG" class="brand__mark" />
+        <div class="brand__text">
+          <span class="brand__title">BATALHÃO GER</span>
+          <span class="brand__sub">2ª RPM • PMMG</span>
+        </div>
+      </a>
+
+      <nav class="nav" aria-label="Principal">
+        <a href="#identidade" class="nav__link" data-magnetic>Identidade</a>
+        <a href="#missao" class="nav__link" data-magnetic>Missão</a>
+        <a href="#contato" class="nav__link" data-magnetic>Contato</a>
+      </nav>
+
+      <a href="#contato" class="btn btn--ghost btn--sm" data-magnetic>
+        <span class="btn__label">ACIONAR</span>
+        <span class="btn__arrow" aria-hidden="true">→</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- ============== HERO ============== -->
+  <section class="hero" id="top">
+    <!-- animated background layers -->
+    <div class="hero__bg" aria-hidden="true">
+      <canvas id="heroCanvas" class="hero__canvas"></canvas>
+      <div class="hero__image">
+        <img src="./assets/img/assess.jpg" alt="" loading="eager" decoding="async" />
+      </div>
+      <div class="hero__grid"></div>
+      <div class="hero__vignette"></div>
+      <div class="hero__radar" aria-hidden="true">
+        <div class="hero__radar-ring"></div>
+        <div class="hero__radar-ring hero__radar-ring--2"></div>
+        <div class="hero__radar-ring hero__radar-ring--3"></div>
+        <div class="hero__radar-sweep"></div>
+      </div>
+    </div>
+
+    <div class="hero__inner">
+      <div class="hero__meta reveal" data-reveal>
+        <span class="chip">
+          <span class="chip__dot" aria-hidden="true"></span>
+          <span class="chip__label">STATUS</span>
+          <span class="chip__value">SITE EM CONSTRUÇÃO</span>
+        </span>
+        <span class="hero__coord mono">
+          <span>-19.9320° S</span>
+          <span class="sep">·</span>
+          <span>-44.0540° W</span>
+          <span class="sep">·</span>
+          <span>Δ +25m</span>
+        </span>
+      </div>
+
+      <h1 class="hero__title">
+        <span class="hero__title-line reveal" data-reveal data-scramble="SITE EM">SITE EM</span>
+        <span class="hero__title-line hero__title-line--accent reveal" data-reveal data-delay="120" data-scramble="CONSTRUÇÃO">CONSTRUÇÃO</span>
+      </h1>
+
+      <p class="hero__lead reveal" data-reveal data-delay="220">
+        O portal oficial do <strong>Batalhão GER — 2ª Região da Polícia Militar de Minas Gerais</strong> está em desenvolvimento. Em breve, novas operações digitais a serviço da comunidade de Contagem.
+      </p>
+
+      <div class="hero__cta reveal" data-reveal data-delay="320">
+        <a href="#contato" class="btn btn--primary" data-magnetic>
+          <span class="btn__bg" aria-hidden="true"></span>
+          <span class="btn__label">CANAL DE CONTATO</span>
+          <span class="btn__arrow" aria-hidden="true">→</span>
+        </a>
+        <a href="tel:+553133086267" class="btn btn--ghost" data-magnetic>
+          <span class="btn__label">(31) 3308-6267</span>
+        </a>
+      </div>
+
+      <!-- KPI strip -->
+      <ul class="hero__kpis reveal" data-reveal data-delay="420">
+        <li class="kpi">
+          <span class="kpi__value" data-count="24">24</span>
+          <span class="kpi__suffix">H</span>
+          <span class="kpi__label">Em serviço</span>
+        </li>
+        <li class="kpi">
+          <span class="kpi__value" data-count="365">365</span>
+          <span class="kpi__label">Dias por ano</span>
+        </li>
+        <li class="kpi">
+          <span class="kpi__value">1</span>
+          <span class="kpi__suffix">°</span>
+          <span class="kpi__label">Pelotão de Choque</span>
+        </li>
+        <li class="kpi">
+          <span class="kpi__value">GER</span>
+          <span class="kpi__label">O Destemido</span>
+        </li>
+      </ul>
+
+      <!-- Scroll hint -->
+      <div class="hero__scroll" aria-hidden="true">
+        <span class="hero__scroll-label mono">SCROLL</span>
+        <span class="hero__scroll-line"></span>
+      </div>
+    </div>
+
+    <!-- Marquee -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track">
+        <span class="marquee__item">O DESTEMIDO</span><span class="marquee__sep">✦</span>
+        <span class="marquee__item">BATALHÃO GER</span><span class="marquee__sep">✦</span>
+        <span class="marquee__item">2ª RPM</span><span class="marquee__sep">✦</span>
+        <span class="marquee__item">POLÍCIA MILITAR DE MINAS GERAIS</span><span class="marquee__sep">✦</span>
+        <span class="marquee__item">CONTAGEM • MG</span><span class="marquee__sep">✦</span>
+        <span class="marquee__item">SERVIR E PROTEGER</span><span class="marquee__sep">✦</span>
+        <span class="marquee__item">O DESTEMIDO</span><span class="marquee__sep">✦</span>
+        <span class="marquee__item">BATALHÃO GER</span><span class="marquee__sep">✦</span>
+        <span class="marquee__item">2ª RPM</span><span class="marquee__sep">✦</span>
+        <span class="marquee__item">POLÍCIA MILITAR DE MINAS GERAIS</span><span class="marquee__sep">✦</span>
+        <span class="marquee__item">CONTAGEM • MG</span><span class="marquee__sep">✦</span>
+        <span class="marquee__item">SERVIR E PROTEGER</span><span class="marquee__sep">✦</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============== IDENTIDADE ============== -->
+  <section class="section section--identity" id="identidade">
+    <div class="section__bg" aria-hidden="true">
+      <div class="bg-grid"></div>
+      <div class="bg-glow bg-glow--khaki"></div>
+    </div>
+
+    <div class="container">
+      <header class="section__head">
+        <span class="eyebrow reveal" data-reveal>
+          <span class="eyebrow__line"></span>
+          <span class="eyebrow__label">01 · IDENTIDADE INSTITUCIONAL</span>
+        </span>
+        <h2 class="section__title reveal" data-reveal data-delay="80">
+          Tradição, disciplina<br/>e <em>destemor</em>.
+        </h2>
+        <p class="section__lead reveal" data-reveal data-delay="160">
+          A identidade visual da Polícia Militar de Minas Gerais carrega séculos de história, simbolizando o compromisso institucional com a ordem pública e a proteção do cidadão mineiro.
+        </p>
+      </header>
+
+      <div class="identity-grid">
+        <div class="identity-card glass reveal" data-reveal>
+          <div class="identity-card__seal">
+            <img src="./assets/img/identidadePM.svg" alt="Identidade institucional PMMG" />
+          </div>
+          <div class="identity-card__meta">
+            <span class="mono identity-card__tag">// IDENTIDADE OFICIAL</span>
+            <h3 class="identity-card__title">PMMG</h3>
+            <p class="identity-card__text">Marca registrada da Polícia Militar de Minas Gerais — símbolo do compromisso bicentenário com a segurança pública.</p>
+          </div>
+        </div>
+
+        <div class="identity-side">
+          <div class="ic-card glass reveal" data-reveal data-delay="80">
+            <div class="ic-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M12 2L3 7v6c0 5 4 9 9 10 5-1 9-5 9-10V7l-9-5z"/>
+              </svg>
+            </div>
+            <h3 class="ic-card__title">O Destemido</h3>
+            <p class="ic-card__text">Lema do Batalhão GER. Coragem operacional, vigilância permanente e atuação tática especializada.</p>
+          </div>
+
+          <div class="ic-card glass reveal" data-reveal data-delay="160">
+            <div class="ic-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <circle cx="12" cy="12" r="9"/>
+                <path d="M12 3v18M3 12h18"/>
+              </svg>
+            </div>
+            <h3 class="ic-card__title">2ª RPM</h3>
+            <p class="ic-card__text">Segunda Região da Polícia Militar — cobertura estratégica da grande Belo Horizonte e região metropolitana.</p>
+          </div>
+
+          <div class="ic-card glass reveal" data-reveal data-delay="240">
+            <div class="ic-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M12 2v4M12 18v4M2 12h4M18 12h4M5 5l3 3M16 16l3 3M5 19l3-3M16 8l3-3"/>
+                <circle cx="12" cy="12" r="3"/>
+              </svg>
+            </div>
+            <h3 class="ic-card__title">24h Ativo</h3>
+            <p class="ic-card__text">Operações ininterruptas. Patrulhamento, resposta rápida e atendimento à comunidade em regime contínuo.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============== MISSÃO ============== -->
+  <section class="section section--mission" id="missao">
+    <div class="section__bg" aria-hidden="true">
+      <div class="bg-grid bg-grid--dense"></div>
+      <div class="bg-stripes"></div>
+      <div class="bg-glow bg-glow--red"></div>
+    </div>
+
+    <div class="container">
+      <div class="mission">
+        <div class="mission__copy">
+          <span class="eyebrow reveal" data-reveal>
+            <span class="eyebrow__line"></span>
+            <span class="eyebrow__label">02 · MISSÃO E VALORES</span>
+          </span>
+
+          <h2 class="section__title reveal" data-reveal data-delay="80">
+            Servir, proteger,<br/>permanecer firmes.
+          </h2>
+
+          <p class="section__lead reveal" data-reveal data-delay="160">
+            O Batalhão GER é referência operacional no enfrentamento qualificado de situações de alto risco. Treinamento contínuo, equipamento moderno e protocolos rigorosos compõem o tripé que sustenta a confiança da população.
+          </p>
+
+          <ul class="mission__bullets">
+            <li class="reveal" data-reveal data-delay="220">
+              <span class="bullet__num mono">01</span>
+              <div>
+                <strong>Vigilância Estratégica</strong>
+                <span>Monitoramento contínuo de áreas sensíveis e resposta tática especializada.</span>
+              </div>
+            </li>
+            <li class="reveal" data-reveal data-delay="280">
+              <span class="bullet__num mono">02</span>
+              <div>
+                <strong>Compromisso Comunitário</strong>
+                <span>Aproximação com a sociedade civil e construção de canais permanentes de diálogo.</span>
+              </div>
+            </li>
+            <li class="reveal" data-reveal data-delay="340">
+              <span class="bullet__num mono">03</span>
+              <div>
+                <strong>Excelência Operacional</strong>
+                <span>Treinamento avançado, doutrina sólida e atuação alinhada às melhores práticas policiais.</span>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <figure class="mission__media reveal" data-reveal data-delay="120">
+          <div class="mission__frame">
+            <img src="./assets/img/assess.jpg" alt="Falcão em voo — símbolo do destemor e da vigilância" />
+            <div class="mission__frame-overlay"></div>
+            <div class="mission__corners" aria-hidden="true">
+              <span></span><span></span><span></span><span></span>
+            </div>
+            <div class="mission__hud" aria-hidden="true">
+              <span class="mono">REC ● 19:32:04</span>
+              <span class="mono">ASSET // GER-01</span>
+            </div>
+          </div>
+          <figcaption class="mission__caption mono">
+            <span>FIG. 01</span> · O destemido · vigilância contínua
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============== CONTATO ============== -->
+  <section class="section section--contact" id="contato">
+    <div class="section__bg" aria-hidden="true">
+      <div class="bg-grid"></div>
+      <div class="bg-glow bg-glow--khaki"></div>
+    </div>
+
+    <div class="container">
+      <header class="section__head section__head--center">
+        <span class="eyebrow eyebrow--center reveal" data-reveal>
+          <span class="eyebrow__line"></span>
+          <span class="eyebrow__label">03 · CANAIS OFICIAIS</span>
+          <span class="eyebrow__line"></span>
+        </span>
+        <h2 class="section__title section__title--center reveal" data-reveal data-delay="80">
+          Como nos encontrar.
+        </h2>
+        <p class="section__lead section__lead--center reveal" data-reveal data-delay="160">
+          O Batalhão GER atende a comunidade de Contagem 24 horas por dia. Em situações de emergência, acione o <strong>190</strong>.
+        </p>
+      </header>
+
+      <div class="contact-grid">
+        <article class="contact-card glass reveal" data-reveal>
+          <div class="contact-card__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/>
+              <circle cx="12" cy="10" r="3"/>
+            </svg>
+          </div>
+          <span class="mono contact-card__tag">// ENDEREÇO</span>
+          <h3 class="contact-card__title">Sede Operacional</h3>
+          <address class="contact-card__text">
+            Av. Cel. Jove Soares Nogueira, 281<br/>
+            Inconfidentes — Contagem / MG<br/>
+            CEP 32260-470
+          </address>
+          <a class="contact-card__link" href="https://www.google.com/maps/search/?api=1&query=Av.+Cel.+Jove+Soares+Nogueira,+281+-+Inconfidentes,+Contagem+-+MG" target="_blank" rel="noopener" data-magnetic>
+            <span>VER NO MAPA</span>
+            <span aria-hidden="true">→</span>
+          </a>
+        </article>
+
+        <article class="contact-card glass reveal" data-reveal data-delay="80">
+          <div class="contact-card__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.13.96.36 1.9.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0122 16.92z"/>
+            </svg>
+          </div>
+          <span class="mono contact-card__tag">// TELEFONE</span>
+          <h3 class="contact-card__title">Linha Direta</h3>
+          <p class="contact-card__text">
+            Atendimento administrativo<br/>
+            <span class="contact-card__big">(31) 3308-6267</span>
+          </p>
+          <a class="contact-card__link" href="tel:+553133086267" data-magnetic>
+            <span>LIGAR AGORA</span>
+            <span aria-hidden="true">→</span>
+          </a>
+        </article>
+
+        <article class="contact-card glass reveal" data-reveal data-delay="160">
+          <div class="contact-card__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <circle cx="12" cy="12" r="9"/>
+              <path d="M12 6v6l4 2"/>
+            </svg>
+          </div>
+          <span class="mono contact-card__tag">// FUNCIONAMENTO</span>
+          <h3 class="contact-card__title">Plantão Permanente</h3>
+          <p class="contact-card__text">
+            Aberto 24 horas<br/>
+            <span class="contact-card__big">24<span class="contact-card__unit">/7</span></span>
+            <small>Todos os dias do ano</small>
+          </p>
+          <div class="contact-card__pulse" aria-hidden="true">
+            <span class="pulse-dot"></span>
+            <span class="mono">ATIVO AGORA</span>
+          </div>
+        </article>
+      </div>
+
+      <!-- Emergency CTA -->
+      <aside class="emergency reveal" data-reveal data-delay="200">
+        <div class="emergency__inner">
+          <div class="emergency__left">
+            <span class="mono emergency__tag">EMERGÊNCIA</span>
+            <h3 class="emergency__title">Em situações de risco<br/>imediato, ligue <span>190</span></h3>
+            <p class="emergency__sub">O número 190 conecta diretamente com o COPOM — Centro de Operações da Polícia Militar.</p>
+          </div>
+          <a href="tel:190" class="btn btn--primary btn--lg" data-magnetic>
+            <span class="btn__bg" aria-hidden="true"></span>
+            <span class="btn__label">DISCAR 190</span>
+            <span class="btn__arrow" aria-hidden="true">→</span>
+          </a>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ============== FOOTER ============== -->
+  <footer class="footer">
+    <div class="footer__bg" aria-hidden="true">
+      <div class="bg-grid"></div>
+    </div>
+
+    <div class="container">
+      <div class="footer__grid">
+        <div class="footer__brand">
+          <img src="./assets/img/ger.png" alt="" class="footer__mark"/>
+          <p class="footer__motto">"O Destemido"</p>
+          <p class="footer__copy">
+            Batalhão GER · 2ª RPM<br/>
+            Polícia Militar de Minas Gerais
+          </p>
+        </div>
+
+        <div class="footer__col">
+          <span class="footer__title">CONTATO</span>
+          <ul>
+            <li>(31) 3308-6267</li>
+            <li>24 horas · 7 dias</li>
+            <li>Emergência: 190</li>
+          </ul>
+        </div>
+
+        <div class="footer__col">
+          <span class="footer__title">ENDEREÇO</span>
+          <ul>
+            <li>Av. Cel. Jove Soares Nogueira, 281</li>
+            <li>Inconfidentes</li>
+            <li>Contagem — MG · 32260-470</li>
+          </ul>
+        </div>
+
+        <div class="footer__col">
+          <span class="footer__title">INSTITUCIONAL</span>
+          <ul>
+            <li>PMMG</li>
+            <li>2ª RPM</li>
+            <li>Batalhão GER</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer__bottom">
+        <span class="mono">© <span id="year">2026</span> · PMMG · Todos os direitos reservados</span>
+        <span class="mono">Site institucional em construção</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./assets/js/main.js" defer></script>
+</body>
+</html>
